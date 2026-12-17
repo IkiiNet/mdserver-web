@@ -74,14 +74,14 @@
 </style>
 <div class="s3Con upyunCon">
     <div class="up-place pd15">
-        <button id="backBtn" class="btn btn-default btn-sm glyphicon glyphicon-arrow-left pull-left" title="后退"></button>
+        <button id="backBtn" type="button" class="btn btn-default btn-sm glyphicon glyphicon-arrow-left pull-left" title="后退"></button>
         <input id="myPath" style="display:none;" type="text" value="">
         <div class="place-input pull-left">
             <div style="width:1400px;height:28px"><ul></ul></div>
         </div>
-        <button class="refreshBtn btn btn-default btn-sm glyphicon glyphicon-refresh pull-left mr20" title="刷新" style="margin-left:-1px;"></button>
-        <button class="btn btn-default btn-sm pull-right btn-title" onclick="s3Config()">帐户设置</button>
-        <button class="btn btn-default btn-sm pull-right mr20 btn-title" onclick="s3CreateDir()">新建文件夹</button>
+        <button class="refreshBtn btn btn-default btn-sm glyphicon glyphicon-refresh pull-left mr20" type="button" title="刷新" style="margin-left:-1px;"></button>
+        <button class="btn btn-default btn-sm pull-right btn-title" type="button" onclick="s3Config()">账户设置</button>
+        <button class="btn btn-default btn-sm pull-right mr20 btn-title" type="button" onclick="s3CreateDir()">新建文件夹</button>
     </div>
 
     <div class="s3list upyunlist pd15">
@@ -95,7 +95,7 @@
 </div>
 
 <script type="text/javascript">
-$.getScript( "/plugins/file?name=backup_s3&f=js/backup_s3.js", function(){
+$.getScript( "/plugins/file?name=backup_s3&f=js/backup_s3.js&v=" + (new Date().getTime()), function(){
     s3List('/');
 });
 </script>
