@@ -509,12 +509,16 @@ fi''' % (mw.getPanelDir(),)
                 "toShell": head + param['sbody'].replace("\r\n", "\n")
             }
             if param['backup_to'] != 'localhost':
-                cfile = param['backup_to'] + "/index.py"
+                backup_to = (param['backup_to'] or '').strip().rstrip('/')
+                if backup_to.startswith('/') or backup_to.startswith('plugins/'):
+                    cfile = backup_to + "/index.py"
+                else:
+                    cfile = "plugins/" + backup_to + "/index.py"
                 wheres['path'] = head_scripts + " && python3 " + cfile + " path " + param['sname'] + " " + str(param['save']) + " " + str(param['echo'])
                 wheres['site'] = head_scripts + " && python3 " + cfile + " site " + param['sname'] + " " + str(param['save']) + " " + str(param['echo'])
-                wheres['database'] = head_scripts + " && python3 " + cfile + " " + param['sname'] + "@" + param["sbody"] + " " + str(param['save'])
+                wheres['database'] = head_scripts + " && python3 " + cfile + " " + param['stype'] + " " + param['sname'] + "@" + param["sbody"] + " " + str(param['save'])
 
-            if param["stype"].find('database_') > -1:
+            if param["stype"].find('database_') > -1 and param['backup_to'] == 'localhost':
                 plugin_name = param["stype"].replace('database_', '')
                 cfile = "plugins/"+plugin_name + "/scripts/backup.py"
                 wheres['database'] = head_scripts + " && python3 " + cfile + " database " + param['sname'] + "@" + param["sbody"] + " " + str(param['save'])

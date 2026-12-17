@@ -1,0 +1,18 @@
+{
+	"sort": 7,
+	"title": "S3存储空间",
+	"hook": ["backup"],
+	"tip": "soft",
+	"name": "backup_s3",
+	"type": "运行环境",
+	"ps": "将网站或数据库备份上传到 S3 兼容对象存储（AWS S3 / MinIO / Cloudflare R2 / 腾讯云 COS 等）",
+	"versions": ["1.0"],
+	"install_pre_inspection": false,
+	"shell": "install.sh",
+	"checks": "server/backup_s3",
+	"path": "server/backup_s3",
+	"author": "IkiiNet",
+	"home": "https://github.com/midoks/mdserver-web",
+	"date": "2026-12-18",
+	"pid": "5"
+}
